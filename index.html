@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Platinum Properties Limited | Homes for people moving to Kalumbila</title>
+<meta name="description" content="Platinum Properties Limited, Kalumbila, Zambia — helping people relocating to Kalumbila find homes to rent, with remote viewings and furnished options.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header class="site-header" id="top">
+  <div class="container nav-wrap">
+    <a href="#top" class="logo" aria-label="Platinum Properties Limited home">
+      <span class="logo-mark">P</span>
+      <span class="logo-text">Platinum<span>Properties Limited</span></span>
+    </a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" aria-label="Main">
+      <a href="#properties">Properties</a>
+      <a href="#areas">Areas</a>
+      <a href="#how">How it works</a>
+      <a href="#services">Services</a>
+      <a href="#contact" class="btn btn-sm btn-gold">Contact Us</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="container hero-inner">
+    <p class="eyebrow" id="heroPlace">Kalumbila · North-Western Province · Zambia</p>
+    <h1 id="heroTitle" class="float-left">Moving to Kalumbila? <em>Have your home ready before you arrive.</em></h1>
+    <p class="lead">We help people relocating for work, and their families, find the right home to rent in the right part of Kalumbila. You can view properties by video call and have your home lined up before you arrive.</p>
+
+    <form class="search-card" id="searchForm">
+      <div class="field">
+        <label for="s-cat">Property type</label>
+        <select id="s-cat">
+          <option value="all">Any</option>
+          <option value="house">House</option>
+          <option value="apartment">Apartment</option>
+          <option value="room">Room / shared</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="s-area">Area</label>
+        <select id="s-area"><option value="all">All areas</option></select>
+      </div>
+      <div class="field">
+        <label for="s-furn">Furnishing</label>
+        <select id="s-furn">
+          <option value="all">Any</option>
+          <option value="yes">Furnished</option>
+          <option value="no">Unfurnished</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-gold">Find a rental</button>
+    </form>
+  </div>
+</section>
+
+<!-- ===== Stats ===== -->
+<section class="stats">
+  <div class="container stats-grid">
+    <div><strong data-count="500">0</strong><span>Rentals available</span></div>
+    <div><strong data-count="800">0</strong><span>Families relocated</span></div>
+    <div><strong data-count="3">0</strong><span>Areas covered</span></div>
+    <div><strong data-count="48">0</strong><span>Hours to move-in*</span></div>
+  </div>
+</section>
+
+<!-- ===== Properties ===== -->
+<section class="section" id="properties">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow dark">To rent now</p>
+        <h2>Homes ready for new arrivals</h2>
+      </div>
+      <div class="filters" role="tablist">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="yes">Furnished</button>
+        <button class="chip" data-filter="no">Unfurnished</button>
+      </div>
+    </div>
+    <p class="active-filter" id="activeFilter" hidden></p>
+    <div class="grid" id="propertyGrid"><!-- rendered by script.js --></div>
+    <p class="empty" id="emptyMsg" hidden>Nothing matches right now. <a href="#contact">Tell us what you need</a> and we'll find it before you arrive.</p>
+  </div>
+</section>
+
+<!-- ===== Areas ===== -->
+<section class="section alt" id="areas">
+  <div class="container">
+    <div class="section-head center">
+      <p class="eyebrow dark">Get to know Kalumbila</p>
+      <h2>Areas we cover</h2>
+      <p class="sub">New to the area? Each part of town suits different needs. Pick an area to see what's available there, or ask us which area suits your work location, schools and budget.</p>
+    </div>
+    <div class="areas" id="areaGrid"><!-- rendered by script.js --></div>
+  </div>
+</section>
+
+<!-- ===== How it works ===== -->
+<section class="section" id="how">
+  <div class="container">
+    <div class="section-head center">
+      <p class="eyebrow dark">Relocating made simple</p>
+      <h2>From job offer to front door in four steps</h2>
+    </div>
+    <ol class="steps">
+      <li>
+        <span class="step-no">1</span>
+        <h3>Tell us what you need</h3>
+        <p>Your move-in date, budget, household size and where you'll be working.</p>
+      </li>
+      <li>
+        <span class="step-no">2</span>
+        <h3>View from anywhere</h3>
+        <p>We send a shortlist and walk you through each home by live video call.</p>
+      </li>
+      <li>
+        <span class="step-no">3</span>
+        <h3>Sign your lease</h3>
+        <p>Sign your lease agreement as soon as you arrive in Kalumbila, and pay your deposit by bank transfer.</p>
+      </li>
+      <li>
+        <span class="step-no">4</span>
+        <h3>Collect your keys</h3>
+        <p>We meet you on arrival, hand over the keys and help get utilities connected.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== Services ===== -->
+<section class="section alt" id="services">
+  <div class="container">
+    <div class="section-head center">
+      <p class="eyebrow dark">What we do</p>
+      <h2>Services for newcomers, contractors and landlords</h2>
+    </div>
+    <div class="services">
+      <article class="service">
+        <div class="icon">🧳</div>
+        <h3>Relocation support</h3>
+        <p>Area advice, school and clinic information, and help setting up electricity, water and internet.</p>
+      </article>
+      <article class="service">
+        <div class="icon">🛋️</div>
+        <h3>Furnished &amp; short stays</h3>
+        <p>Move-in-ready furnished homes and short-term stays while you settle in or look for a permanent home.</p>
+      </article>
+      <article class="service">
+        <div class="icon">🏢</div>
+        <h3>Contractor housing</h3>
+        <p>Homes for contractors working in Kalumbila, with one point of contact and monthly invoicing.</p>
+      </article>
+      <article class="service">
+        <div class="icon">🔑</div>
+        <h3>Letting for landlords</h3>
+        <p>Own a property in Kalumbila? We find reliable tenants, collect the rent and look after maintenance.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Contact ===== -->
+<section class="section contact-section" id="contact">
+  <div class="container contact">
+    <div class="contact-info">
+      <p class="eyebrow">Planning your move?</p>
+      <h2>Tell us when you're arriving</h2>
+      <p>Share your move-in date and what you're looking for. An agent will send you a shortlist within one business day.</p>
+      <ul class="contact-list">
+        <li><span>📍</span> Kalumbila, North-Western Province, Zambia</li>
+        <li><span>📞</span> <a href="tel:+260975316248">0975 316 248</a></li>
+        <li><span>✉️</span> <a href="mailto:platinumproperties@gmail.com">platinumproperties@gmail.com</a></li>
+        <li><span>🕘</span> Mon – Fri 8:00 – 17:00 · Sat 9:00 – 13:00</li>
+        <li><span>💳</span> Bank transfer or mobile money</li>      </ul>
+    </div>
+    <form class="contact-form" id="contactForm" novalidate>
+      <div class="row">
+        <div class="field">
+          <label for="c-name">Full name</label>
+          <input id="c-name" name="name" required>
+        </div>
+        <div class="field">
+          <label for="c-phone">Phone / WhatsApp</label>
+          <input id="c-phone" name="phone" type="tel">
+        </div>
+      </div>
+      <div class="field">
+        <label for="c-email">Email</label>
+        <input id="c-email" name="email" type="email" required>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="c-interest">I'm looking for</label>
+          <select id="c-interest" name="interest">
+            <option>A furnished home</option>
+            <option>An unfurnished home</option>
+            <option>A short stay</option>
+            <option>Contractor housing</option>
+            <option>I'm a landlord with a home to let</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="c-date">Expected move-in date</label>
+          <input id="c-date" name="moveIn" type="date">
+        </div>
+      </div>
+      <div class="field">
+        <label for="c-area">Preferred area</label>
+        <select id="c-area" name="area"><option>Not sure, please advise</option></select>
+      </div>
+      <div class="field">
+        <label for="c-msg">Anything else? (budget, bedrooms, family size, work location)</label>
+        <textarea id="c-msg" name="message" rows="4"></textarea>
+      </div>
+      <!-- Spam trap: hidden from people, bots tick it -->
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn btn-gold full">Send my request</button>
+      <p class="form-note" id="formNote" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="#top" class="logo light">
+        <span class="logo-mark">P</span>
+        <span class="logo-text">Platinum<span>Properties Limited</span></span>
+      </a>
+      <p class="muted">Rental homes for people settling into Kalumbila, Zambia.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <a href="#properties">Properties</a>
+      <a href="#areas">Areas</a>
+      <a href="#how">How it works</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <a href="#contact">Plan your move</a>
+      <a href="tel:+260975316248">0975 316 248</a>
+      <a href="mailto:platinumproperties@gmail.com">platinumproperties@gmail.com</a>
+    </div>
+  </div>
+  <div class="container copyright">
+    © <span id="year"></span> Platinum Properties Limited. All rights reserved.
+    <br><small>*Move-in time depends on property availability and paperwork.</small>
+  </div>
+</footer>
+
+<!-- Property detail modal -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" aria-label="Close">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
