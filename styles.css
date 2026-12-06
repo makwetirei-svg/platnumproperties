@@ -156,6 +156,19 @@ h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; line-height: 1.2; 
 .modal-content { padding: 1.6rem; display: grid; gap: .6rem; }
 .modal-content p { color: var(--muted); }
 
+/* Logo hover / click state */
+.logo { cursor: pointer; }
+.logo-mark { transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s, background .3s; }
+.logo-text { transition: color .3s; }
+.logo:hover .logo-mark, .logo:focus-visible .logo-mark {
+  transform: rotate(-8deg) scale(1.1);
+  background: linear-gradient(135deg, #f3dd9a, var(--gold));
+  box-shadow: 0 0 0 3px rgba(201, 165, 76, .35), 0 6px 18px rgba(201, 165, 76, .4);
+}
+.logo:hover .logo-text, .logo:focus-visible .logo-text { color: var(--gold); }
+.logo:active .logo-mark { transform: scale(.92); }
+.logo:focus-visible { outline: none; }
+
 /* Hero location pop-up effect */
 #heroPlace .pop { display: inline-block; opacity: 0; transform: translateY(14px) scale(.6); }
 #heroPlace .pop.dot { margin: 0 .55em; }

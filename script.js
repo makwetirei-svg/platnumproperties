@@ -233,6 +233,16 @@ const nav = document.querySelector(".main-nav");
 toggle.addEventListener("click", () => toggle.setAttribute("aria-expanded", nav.classList.toggle("open")));
 nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => nav.classList.remove("open")));
 
+// Logo (header and footer): smooth scroll back to the top of the page
+document.querySelectorAll("a.logo").forEach(logo => logo.addEventListener("click", e => {
+  e.preventDefault();
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  history.replaceState(null, "", location.pathname + location.search);
+  nav.classList.remove("open");
+  toggle.setAttribute("aria-expanded", "false");
+}));
+
 // Animated stats
 const io = new IntersectionObserver(entries => entries.forEach(entry => {
   if (!entry.isIntersecting) return;
