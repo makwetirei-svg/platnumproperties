@@ -281,6 +281,67 @@ document.querySelectorAll("[data-count]").forEach(c => io.observe(c));
   requestAnimationFrame(() => setTimeout(() => el.classList.add("in"), 150));
 })();
 
+// Hero headline slider: rotates the headlines, with dots to pick one
+(function heroSlider() {
+  const slides = [...document.querySelectorAll("#heroTitle .hero-slide")];
+  const dots = $("heroDots");
+  if (slides.length < 2 || !dots) return;
+
+  const INTERVAL = 5000;           // time each headline stays on screen (ms)
+  const FIRST_DELAY = 6000;        // first change, after the intro animations
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let current = 0, timer = null, paused = false;
+
+  dots.innerHTML = slides.map((_, i) =>
+    `<button type="button" aria-label="Headline ${i + 1}"${i === 0 ? ' class="active" aria-current="true"' : ""}></button>`).join("");
+  const dotBtns = [...dots.children];
+
+  function go(next) {
+    if (next === current) return;
+    const prev = slides[current];
+    prev.classList.remove("active");
+    prev.classList.add("leaving");
+    prev.setAttribute("aria-hidden", "true");
+    setTimeout(() => prev.classList.remove("leaving"), 900);
+
+    slides[next].classList.add("active");
+    slides[next].removeAttribute("aria-hidden");
+    dotBtns[current].classList.remove("active");
+    dotBtns[current].removeAttribute("aria-current");
+    dotBtns[next].classList.add("active");
+    dotBtns[next].setAttribute("aria-current", "true");
+    current = next;
+  }
+
+  function start(delay = INTERVAL) {
+    clearTimeout(timer);
+    if (reduce) return;            // no auto-rotation for reduced-motion users; dots still work
+    timer = setTimeout(function tick() {
+      if (!paused && !document.hidden) go((current + 1) % slides.length);
+      timer = setTimeout(tick, INTERVAL);
+    }, delay);
+  }
+
+  dotBtns.forEach((btn, i) => btn.addEventListener("click", () => { go(i); start(); }));
+
+  // Pause while the visitor is hovering over or focused on the headline area
+  const hero = document.querySelector(".hero-inner");
+  hero.addEventListener("mouseenter", () => paused = true);
+  hero.addEventListener("mouseleave", () => paused = false);
+
+  // Swipe left/right on phones
+  let x0 = null;
+  $("heroTitle").addEventListener("touchstart", e => x0 = e.touches[0].clientX, { passive: true });
+  $("heroTitle").addEventListener("touchend", e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) { go((current + (dx < 0 ? 1 : slides.length - 1)) % slides.length); start(); }
+    x0 = null;
+  });
+
+  start(FIRST_DELAY);
+})();
+
 $("year").textContent = new Date().getFullYear();
 renderAreas();
 render();
